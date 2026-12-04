@@ -2,6 +2,8 @@
 
 **Event tickets whose refund does not depend on the seller.**
 
+🥈 **2nd place in the NFTs track ("NFTs That Do Something") of [NEAR HACKATHON 2026](https://nearhackathon.com).**
+
 The price of each ticket stays reserved in a NEAR contract until a verifier, agreed in advance, confirms that the event took place. Only then can the organizer collect it. If the event is cancelled, or the deadline passes and nobody confirmed it, whoever holds the ticket takes the money back without needing the organizer, the ticketing site or us.
 
 Why NEAR: the verifier is an account name a buyer can read before paying, the contract's keys can be deleted so that nobody can change it afterwards, and fees are low enough for each holder to claim their own refund ([more](#what-near-does-here)).
@@ -75,7 +77,7 @@ Each problem, what the contract does about it, and the test that proves it:
 
 ## Hackathon tracks
 
-The project is entered in four tracks. Each row says what in this repository fits the track, which of the track's hints it uses, and where to check it.
+The project was entered in four tracks and won 2nd place in `nfts`. Each row says what in this repository fits the track, which of the track's hints it uses, and where to check it.
 
 | Track | What fits | Hints used | Where to check |
 |---|---|---|---|
@@ -338,7 +340,7 @@ near contract call-function as-read-only ticket-escrow-v2.testnet list_events js
 
 ## AI and third-party disclosure
 
-- **Hackathon window.** This is a new project. Its first commit is from 2026-11-12 and every commit falls inside the window (2026-10-19 to 2026-11-14), so there is no earlier code to tell apart.
+- **Hackathon window.** This is a new project. Its first commit is from 2026-11-12 and every commit up to the submission, tagged `hackathon-submission`, falls inside the window (2026-10-19 to 2026-11-14), so there is no earlier code to tell apart. Later commits only add the result to this README.
 - **AI.** The code, tests and documents were written with Claude Code (Anthropic) working as a small team of agents under Walter Guzmán's direction: one integrator session, one session per track, and a separate reviewer session before each merge. Every review finding was checked against the code before it was applied. No AI runs inside the product.
 - **Templates and agent skills.** The sandbox test harness is the one `cargo near new` (cargo-near 0.23.0) generates; the contract crate was written by hand from that template and keeps none of its example code. Claude Code read the NEAR agent skills `near-smart-contracts`, `near-api-js` and `near-dapp` (`near/agent-skills`, pinned in `skills-lock.json`). The lint and TypeScript settings (`biome.json`, `tsconfig.base.json`) started from an earlier project of the same author.
 - **Contract.** `near-sdk` and `near-contract-standards` 5.30.1. Tests: `near-sandbox`, `near-api`, `cargo-near-build`, `tokio`, `testresult`.
